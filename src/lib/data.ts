@@ -24,11 +24,34 @@ export const siteConfig = {
   },
 };
 
+export type Technology = { name: string; icon: string };
+export const technologies: Technology[] = [
+  { name: "JavaScript", icon: "javascript" },
+  { name: "TypeScript", icon: "typescript" },
+  { name: "Java", icon: "java" },
+  { name: "React.js", icon: "react" },
+  { name: "Next.js", icon: "nextjs" },
+  { name: "HTML5", icon: "html5" },
+  { name: "CSS3", icon: "css3" },
+  { name: "Tailwind CSS", icon: "tailwind" },
+  { name: "Node.js", icon: "nodejs" },
+  { name: "Express.js", icon: "express" },
+  { name: "Spring Boot", icon: "springboot" },
+  { name: "MongoDB", icon: "mongodb" },
+  { name: "Git", icon: "git" },
+  { name: "GitHub", icon: "github" },
+  { name: "Postman", icon: "postman" },
+  { name: "Vite", icon: "vite" },
+  { name: "VS Code", icon: "vscode" },
+  { name: "IntelliJ IDEA", icon: "intellij" },
+];
+
 export const navItems = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -37,6 +60,7 @@ export const education = {
   degree: "B.Tech in Computer Science and Engineering",
   cgpa: "7.96",
   duration: "2023 – 2027",
+  location: "Berhampur",
 };
 
 export type SkillGroup = {
@@ -54,12 +78,12 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Backend",
     description: "APIs and services that hold up under real traffic.",
-    skills: ["Node.js", "Express.js", "REST APIs", "Mongoose", "Razorpay",],
+    skills: ["Node.js", "Express.js", "REST APIs","springboot",],
   },
   {
     category: "Database",
     description: "Schema design and querying at the data layer.",
-    skills: ["MongoDB"],
+    skills: ["MongoDB","SQL"],
   },
   {
     category: "Authentication",
@@ -163,6 +187,29 @@ export const projects: Project[] = [
 
 ];
 
+export const about = {
+
+  heading: "I build full-stack applications that solve practical problems.",
+  paragraphs: [
+    "I am a Computer Science undergraduate and aspiring Full-Stack Software Engineer with hands-on experience in JavaScript, TypeScript, React.js, Next.js, Node.js, Express.js, Java, and MongoDB. I enjoy building scalable applications and solving real-world problems through technology.",
+    "Through my internship at THYO India and projects like CodeGear and Smart Waste Collection System, I have gained experience in backend development, REST APIs, real-time communication, and AI integration. I am passionate about learning new technologies and continuously improving my software development skills." 
+  ],
+  pillars: [
+    {
+      title: "Full-stack, end to end",
+      body: "React and TypeScript interfaces backed by Node.js, Express.js or Spring Boot APIs and MongoDB — I enjoy connecting each layer cleanly.",
+    },
+    {
+      title: "Industry internship experience",
+      body: "At THYO India I shipped dashboards for candidate and interviewer roles, wired them to REST APIs and built reusable Tailwind CSS components.",
+    },
+    {
+      title: "Practical over flashy",
+      body: "I aim for software that works reliably: clear data flow, sensible error handling, and interfaces that stay consistent as features grow.",
+    },
+  ],
+};
+
 export type Stat = {
   label: string;
   value: string;
@@ -176,35 +223,42 @@ export const stats: Stat[] = [
   { label: "Payment gateways integrated", value: "2" },
 ];
 
-export const achievements = [
+export type Experience = {
+  company: string;
+  role: string;
+  type?: string;
+  startDate: string;
+  /** Omit for a current position. */
+  endDate?: string;
+  location?: string;
+  responsibilities: string[];
+  technologies: string[];
+};
+
+export const experience: Experience[] = [
   {
-    title: "Built multiple full-stack applications",
-    description:
-      "Shipped end-to-end products spanning React frontends to Express/MongoDB backends, each taken from schema design through deployment.",
-  },
-  {
-    title: "Developed secure authentication systems",
-    description:
-      "Implemented JWT-based auth with bcrypt password hashing, protected route middleware, and role-based access control.",
-  },
-  {
-    title: "Designed scalable MVC architectures",
-    description:
-      "Structured backend services around clear separation of concerns so features can be added without touching unrelated code.",
-  },
-  {
-    title: "Integrated payment gateways",
-    description:
-      "Connected Stripe and Razorpay into checkout flows, handling webhooks, order state, and failure cases correctly.",
-  },
-  {
-    title: "Built RESTful APIs",
-    description:
-      "Designed and documented REST endpoints with Postman, covering CRUD operations, pagination, and error handling.",
-  },
-  {
-    title: "Implemented role-based authorization",
-    description:
-      "Separated admin, driver, and user permission levels so each role only sees and can do what it should.",
+    company: "THYO India Consultancy Services Private Limited",
+    role: "Frontend Development Intern",
+    type: "Internship",
+    startDate: "2026-06-05",
+    endDate: "2026-07-05",
+    responsibilities: [
+      "Built React.js and TypeScript dashboards for candidate and interviewer roles.",
+      "Integrated REST APIs for starter code, test cases and execution output.",
+      "Developed reusable Tailwind CSS components.",
+      "Improved consistency across interview management and coding practice screens.",
+    ],
+    technologies: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs"],
   },
 ];
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+export function formatMonthYear(iso: string) {
+  const [y, m] = iso.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+}
+
+export function formatDateLong(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
